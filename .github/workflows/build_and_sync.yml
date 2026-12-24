@@ -1,0 +1,82 @@
+name: Build & Daily Sync Taiwan Company Warehouse
+
+on:
+  schedule:
+    # 07:30 Asia/Taipei (UTC 23:30) daily after MOF BGMOPEN1 updates
+    - cron: "30 23 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode (auto runs full_rebuild when manifest missing, else daily_sync)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - daily_sync
+          - full_rebuild
+      gcis_limit:
+        description: "Max MOEA GCIS company enrichments per daily sync"
+        required: false
+        default: "400"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: twcompany-warehouse-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Decide build vs daily sync
+        id: plan
+        run: |
+          MODE="${{ github.event.inputs.mode || 'auto' }}"
+          if [ "$MODE" = "full_rebuild" ] || [ ! -f "data/manifest.json" ]; then
+            echo "action=full" >> "$GITHUB_OUTPUT"
+          else
+            echo "action=daily" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Full warehouse build (OpenFun S3 + MOF BGMOPEN1)
+        if: steps.plan.outputs.action == 'full'
+        run: python3 scripts/build_full.py --refresh-mof
+
+      - name: Daily incremental sync (MOF BGMOPEN1 + MOEA GCIS API)
+        if: steps.plan.outputs.action == 'daily'
+        run: |
+          LIMIT="${{ github.event.inputs.gcis_limit || '400' }}"
+          python3 scripts/sync_daily.py --gcis-limit "$LIMIT"
+
+      - name: Show summary
+        run: |
+          python3 -c "import json; m=json.load(open('data/manifest.json')); print(json.dumps({k:v for k,v in m.items() if k!='shards'}, ensure_ascii=False, indent=2))"
+
+      - name: Commit & push updated warehouse shards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          ACTION_KIND="${{ steps.plan.outputs.action }}"
+          UTC_DATE=$(date -u +%Y-%m-%d)
+          git commit -m "data(${ACTION_KIND}): sync taiwan company registry (${UTC_DATE})"
+          git push origin HEAD:main
