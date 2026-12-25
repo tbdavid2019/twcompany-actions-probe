@@ -1,7 +1,7 @@
 {
   "version": 1,
   "built_at": "2026-12-24T10:17:32Z",
-  "synced_at": "2026-12-24T10:17:32Z",
+  "synced_at": "2026-12-25T03:19:42Z",
   "total_records": 4498485,
   "active_estimated": 2101533,
   "by_kind": {
@@ -4018,5 +4018,13 @@
       "count": 5974,
       "bytes": 475903
     }
+  },
+  "last_daily_sync": {
+    "date": "2026-12-25",
+    "new_mof_count": 0,
+    "updated_mof_count": 0,
+    "total_events": 0,
+    "gcis_enriched": 0,
+    "touched_shards": 0
   }
 }
