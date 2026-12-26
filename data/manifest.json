@@ -1,7 +1,7 @@
 {
   "version": 1,
   "built_at": "2026-12-24T10:17:32Z",
-  "synced_at": "2026-12-25T03:19:42Z",
+  "synced_at": "2026-12-26T03:17:31Z",
   "total_records": 4498485,
   "active_estimated": 2101533,
   "by_kind": {
@@ -4020,7 +4020,7 @@
     }
   },
   "last_daily_sync": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "new_mof_count": 0,
     "updated_mof_count": 0,
     "total_events": 0,
