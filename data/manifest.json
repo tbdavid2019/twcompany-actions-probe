@@ -1,8 +1,8 @@
 {
   "version": 1,
   "built_at": "2026-12-24T10:17:32Z",
-  "synced_at": "2027-01-01T03:57:15Z",
-  "total_records": 4500236,
+  "synced_at": "2027-01-02T03:38:58Z",
+  "total_records": 4500246,
   "active_estimated": 2101533,
   "by_kind": {
     "company": 1945458,
@@ -10,12 +10,12 @@
     "tax_only": 275251
   },
   "shard_count": 1000,
-  "total_bytes": 397113891,
+  "total_bytes": 397114523,
   "total_mb": 378.72,
   "sources": {
     "openfun_s3_last_modified": "Fri, 11 Dec 2026 05:29:14 GMT",
-    "mof_bgmopen1_last_modified": "Thu, 31 Dec 2026 21:12:35 GMT",
-    "mof_rows": 1717183
+    "mof_bgmopen1_last_modified": "Fri, 01 Jan 2027 21:11:34 GMT",
+    "mof_rows": 1717165
   },
   "shards": {
     "000": {
@@ -47,8 +47,8 @@
       "bytes": 566597
     },
     "007": {
-      "count": 3208,
-      "bytes": 225282
+      "count": 3209,
+      "bytes": 225347
     },
     "008": {
       "count": 10504,
@@ -900,7 +900,7 @@
     },
     "220": {
       "count": 9792,
-      "bytes": 1083156
+      "bytes": 1083157
     },
     "221": {
       "count": 9805,
@@ -992,7 +992,7 @@
     },
     "243": {
       "count": 9559,
-      "bytes": 854909
+      "bytes": 854941
     },
     "244": {
       "count": 9248,
@@ -1024,7 +1024,7 @@
     },
     "251": {
       "count": 9683,
-      "bytes": 907407
+      "bytes": 907406
     },
     "252": {
       "count": 7410,
@@ -2192,7 +2192,7 @@
     },
     "543": {
       "count": 9067,
-      "bytes": 784905
+      "bytes": 784907
     },
     "544": {
       "count": 0,
@@ -2467,8 +2467,8 @@
       "bytes": 621122
     },
     "612": {
-      "count": 9639,
-      "bytes": 741249
+      "count": 9641,
+      "bytes": 741313
     },
     "613": {
       "count": 7490,
@@ -2496,23 +2496,23 @@
     },
     "619": {
       "count": 10178,
-      "bytes": 950583
+      "bytes": 950588
     },
     "620": {
       "count": 9844,
-      "bytes": 895339
+      "bytes": 895343
     },
     "621": {
       "count": 10109,
       "bytes": 975351
     },
     "622": {
-      "count": 7424,
-      "bytes": 663030
+      "count": 7429,
+      "bytes": 663273
     },
     "623": {
-      "count": 310,
-      "bytes": 18370
+      "count": 311,
+      "bytes": 18423
     },
     "624": {
       "count": 0,
@@ -2523,8 +2523,8 @@
       "bytes": 115452
     },
     "626": {
-      "count": 1634,
-      "bytes": 106123
+      "count": 1635,
+      "bytes": 106190
     },
     "627": {
       "count": 3,
@@ -2684,7 +2684,7 @@
     },
     "666": {
       "count": 4398,
-      "bytes": 398957
+      "bytes": 398956
     },
     "667": {
       "count": 340,
@@ -2728,7 +2728,7 @@
     },
     "677": {
       "count": 4694,
-      "bytes": 384625
+      "bytes": 384637
     },
     "678": {
       "count": 5885,
@@ -3364,7 +3364,7 @@
     },
     "836": {
       "count": 8745,
-      "bytes": 844405
+      "bytes": 844406
     },
     "837": {
       "count": 9253,
@@ -3496,7 +3496,7 @@
     },
     "869": {
       "count": 9800,
-      "bytes": 1170144
+      "bytes": 1170189
     },
     "870": {
       "count": 6680,
@@ -3560,7 +3560,7 @@
     },
     "885": {
       "count": 8104,
-      "bytes": 657122
+      "bytes": 657132
     },
     "886": {
       "count": 6896,
@@ -3644,7 +3644,7 @@
     },
     "906": {
       "count": 9564,
-      "bytes": 938318
+      "bytes": 938320
     },
     "907": {
       "count": 6331,
@@ -3780,7 +3780,7 @@
     },
     "940": {
       "count": 9047,
-      "bytes": 879778
+      "bytes": 879801
     },
     "941": {
       "count": 9047,
@@ -3920,7 +3920,7 @@
     },
     "975": {
       "count": 5265,
-      "bytes": 581468
+      "bytes": 581473
     },
     "976": {
       "count": 2280,
@@ -4020,11 +4020,11 @@
     }
   },
   "last_daily_sync": {
-    "date": "2027-01-01",
-    "new_mof_count": 285,
-    "updated_mof_count": 312,
-    "total_events": 597,
-    "gcis_enriched": 237,
-    "touched_shards": 172
+    "date": "2027-01-02",
+    "new_mof_count": 10,
+    "updated_mof_count": 22,
+    "total_events": 32,
+    "gcis_enriched": 19,
+    "touched_shards": 19
   }
 }
